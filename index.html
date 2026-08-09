@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #12263a;
+      --ink-soft: #3d556c;
+      --mist: #eef4f7;
+      --foam: #f7fbfc;
+      --sea: #1f6f7a;
+      --sea-soft: #4a9aa3;
+      --sun: #d4a017;
+      --line: rgba(18, 38, 58, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      font-family: "Sora", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, rgba(74, 154, 163, 0.28), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 90% 80%, rgba(212, 160, 23, 0.18), transparent 50%),
+        linear-gradient(165deg, #d9e8ec 0%, var(--mist) 45%, #e8f0e9 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 75%);
+      pointer-events: none;
+      opacity: 0.45;
+      animation: grid-drift 18s ease-in-out infinite alternate;
+    }
+
+    main {
+      position: relative;
+      width: min(100%, 26rem);
+      padding: 2.75rem 2.25rem 2.5rem;
+      background: color-mix(in srgb, var(--foam) 88%, white);
+      border: 1px solid rgba(18, 38, 58, 0.08);
+      border-radius: 1.25rem;
+      backdrop-filter: blur(10px);
+      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    main::before {
+      content: "";
+      position: absolute;
+      left: 2.25rem;
+      right: 2.25rem;
+      top: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sea), var(--sea-soft), var(--sun));
+      transform-origin: left center;
+      animation: draw-line 1.1s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.65rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sea);
+      animation: fade-up 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    h1 {
+      margin: 0 0 2rem;
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.85rem, 5vw, 2.35rem);
+      font-weight: 650;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      animation: fade-up 0.75s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    dl {
+      margin: 0;
+      display: grid;
+      gap: 1.35rem;
+    }
+
+    .field {
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
+      animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .field:nth-child(1) { animation-delay: 0.4s; }
+    .field:nth-child(2) { animation-delay: 0.52s; }
+    .field:nth-child(3) { animation-delay: 0.64s; }
+
+    dt {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    dd {
+      margin: 0.4rem 0 0;
+      font-family: "Fraunces", serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      transition: color 0.25s ease;
+    }
+
+    .field:hover dd {
+      color: var(--sea);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(1.25rem) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(0.75rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes draw-line {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes grid-drift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(-12px, 8px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Datos:</h1>
+    <dl>
+      <div class="field">
+        <dt>Nombre</dt>
+        <dd>Federico Perez</dd>
+      </div>
+      <div class="field">
+        <dt>Nro de estudiante</dt>
+        <dd>382726</dd>
+      </div>
+      <div class="field">
+        <dt>Grupo</dt>
+        <dd>M1.5C</dd>
+      </div>
+      <div class="field">
+        <dt>Deploy en:</dt>
+        <dd>Apache mediante FTP</dd>
+      </div>
+    </dl>
+  </main>
+</body>
+</html>
